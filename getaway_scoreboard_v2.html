@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#101827"><title>Getaway Scoreboard · V3 Android</title>
+<style>
+:root{--bg:#0b1220;--panel:#151f30;--panel2:#1c2940;--text:#f4f7fb;--muted:#9eacc1;--accent:#7cdbb2;--line:#2b3a52;--danger:#ff8e8e;--good:#7cdbb2}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a2b40 0%,var(--bg) 58%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;padding:18px 12px 36px}.app{max-width:980px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.eyebrow{color:var(--accent);font-size:.72rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.top h1{font-size:clamp(1.65rem,5vw,2.35rem);margin:4px 0 0}.badge{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--muted);font-size:.78rem;white-space:nowrap}.save-status{display:flex;align-items:center;gap:7px;color:var(--good);font-size:.76rem;margin:0 0 14px}.dot{width:8px;height:8px;border-radius:50%;background:var(--good);display:inline-block}.panel{background:rgba(21,31,48,.96);border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:15px}.section-title{font-size:1rem;margin:0 0 12px}.setup{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}.setup label{display:block;color:var(--muted);font-size:.76rem;margin-bottom:6px}.setup select,.name-field input,.score-input{background:#0e1726;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 10px;font:inherit;min-height:44px}.setup select{min-width:130px}.names,.totals{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.name-field{min-width:0}.name-field label{display:block;color:var(--muted);font-size:.75rem;margin:0 0 6px}.name-field input{width:100%;min-width:0}.name-field input:focus,.score-input:focus,.setup select:focus{outline:2px solid var(--accent);outline-offset:1px}.total-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px;min-width:0}.total-name{font-size:.77rem;color:var(--muted);overflow-wrap:anywhere}.total-value{font-size:1.5rem;font-weight:800;margin-top:3px;color:var(--accent);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.rank{font-size:.68rem;color:var(--muted)}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:separate;border-spacing:0;min-width:360px}th{text-align:center;color:var(--muted);font-size:.75rem;padding:0 7px 10px}th:first-child{text-align:left}td{padding:8px 7px;border-top:1px solid var(--line);text-align:center}td:first-child{text-align:left;color:var(--muted);font-weight:700;width:68px}.score-input{width:100%;min-width:66px;text-align:center;padding:9px 5px;font-variant-numeric:tabular-nums}.score-input.negative{border-color:#a85e68;color:#ffb1b1}.pair-break td{border-top:2px dashed #59708c;padding-top:14px}.pair-label{font-size:.66rem;color:var(--accent);text-transform:uppercase;letter-spacing:.1em}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.btn{min-height:44px;border-radius:10px;padding:10px 14px;font:700 .88rem system-ui;cursor:pointer}.primary{background:var(--accent);color:#10251d;border:0}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.danger{color:var(--danger)}.btn:active{transform:scale(.98)}.hint,.footnote{color:var(--muted);font-size:.78rem;margin:11px 0 0}.empty{color:var(--muted);text-align:center;padding:22px 8px}.storage-note{border:1px solid #426b5e;background:#142a27;color:#c5f3df;border-radius:11px;padding:11px 12px;font-size:.78rem;margin-top:12px}.file-input{display:none}.small-note{color:var(--muted);font-size:.76rem;margin:6px 0 0}@media(max-width:760px){.names,.totals{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:480px){body{padding:14px 9px 28px}.panel{padding:13px;border-radius:14px}.names,.totals{grid-template-columns:repeat(2,minmax(0,1fr))}.top{align-items:flex-start}.badge{font-size:.7rem}.total-value{font-size:1.3rem}.actions .btn{flex:1 1 calc(50% - 9px)}.setup{align-items:stretch}.setup>div{flex:1}}
+
+/* Android-first sticky scoreboard and touch layout */
+:root{color-scheme:dark;--sticky-top:68px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(28px,env(safe-area-inset-bottom));overscroll-behavior-y:contain}
+.top{position:sticky;top:0;z-index:30;margin:0 -4px 10px;padding:8px 4px;background:rgba(11,18,32,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.sticky-board{position:sticky;top:var(--sticky-top);z-index:25;padding:10px 12px;margin:0 0 15px;background:rgba(21,31,48,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.sticky-board .section-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;font-size:.9rem}
+.board-hint{font-size:.65rem;color:var(--muted);font-weight:500;white-space:nowrap}
+.sticky-board .totals{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:1px 1px 5px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.sticky-board .total-card{flex:0 0 clamp(108px,25vw,145px);scroll-snap-align:start;padding:8px 10px}
+.sticky-board .total-value{font-size:1.25rem;line-height:1.25}
+.sticky-board .total-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,input,select{touch-action:manipulation}
+.btn{min-height:48px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input,select{font-size:16px!important}
+.score-input{min-height:48px;min-width:74px}
+.table-wrap{max-width:100%;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+table{min-width:max(100%,420px)}
+thead th{position:sticky;top:0;background:var(--panel);z-index:2}
+td:first-child{position:sticky;left:0;background:var(--panel);z-index:1}
+@media(max-width:600px){
+ body{padding-left:8px;padding-right:8px}
+ .app{width:100%;max-width:100%}
+ .top{min-height:58px;align-items:center}
+ .top h1{font-size:clamp(1.35rem,6vw,1.75rem)}
+ .badge{padding:6px 8px;font-size:.67rem}
+ .panel{padding:12px;margin-bottom:12px;border-radius:13px}
+ .sticky-board{padding:9px 10px;margin-bottom:12px}
+ .names{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .name-field input{min-height:48px}
+ .setup{gap:8px}
+ .setup select{width:100%;min-height:48px}
+ .actions{gap:8px}
+ .actions .btn{flex:1 1 calc(50% - 8px);padding:10px 8px}
+ .score-input{min-width:76px;padding:8px 3px}
+ td{padding:6px 4px}
+ th{padding:0 4px 8px}
+}
+@media(max-width:360px){
+ .board-hint{display:none}
+ .sticky-board .total-card{flex-basis:104px}
+ .top{gap:6px}
+ .badge{white-space:normal;text-align:center;max-width:86px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style></head><body><main class="app">
+<header class="top"><div><div class="eyebrow">Game night · Score tracker</div><h1>Getaway Scoreboard <small style="font-size:.48em;color:var(--accent)">V3</small></h1></div><div class="badge" id="handCount">0 hands played</div></header>
+<div class="save-status" role="status" aria-live="polite"><span class="dot"></span><span id="saveStatus">Loading saved game…</span></div>
+<section class="panel"><h2 class="section-title">Game setup</h2><div class="setup"><div><label for="playerCount">Players playing</label><select id="playerCount"><option value="2">2 players</option><option value="3">3 players</option><option value="4" selected>4 players</option><option value="5">5 players</option><option value="6">6 players</option></select></div><p class="small-note">Choose 2–6 players. Names and scores for active players are tracked separately.</p></div><h3 class="section-title">Player names</h3><div class="names" id="nameFields"></div></section>
+<section class="panel sticky-board"><h2 class="section-title">Live scoreboard <span class="board-hint">Swipe to see every player</span></h2><div class="totals" id="totals"></div><p class="hint">Negative scores are allowed and are added/subtracted exactly as entered.</p></section>
+<section class="panel"><h2 class="section-title">Hand-by-hand scores</h2><div class="table-wrap"><table><thead><tr id="tableHead"><th>Hand</th></tr></thead><tbody id="scoreRows"></tbody></table><div class="empty" id="emptyState">No hands yet. Tap “Add hand” to start scoring.</div></div>
+<div class="actions"><button class="btn primary" id="addHand" type="button">＋ Add hand</button><button class="btn secondary" id="undoHand" type="button">Undo last</button><button class="btn secondary" id="exportData" type="button">↓ Backup</button><button class="btn secondary" id="importData" type="button">↑ Restore</button><button class="btn secondary danger" id="resetGame" type="button">Reset game</button><input class="file-input" id="importFile" type="file" accept="application/json,.json"></div>
+<p class="hint">Edit any score at any time. Use a minus sign for negative points (for example, −10). A divider appears after every 2 hands.</p><div class="storage-note"><strong>Automatic browser save is on.</strong> Scores and names save after every change and return after refresh on the same browser/device. Export a backup periodically; clearing browser data can erase local saves.</div></section><p class="footnote">Privacy: game data stays in this browser; it is not sent to a server.</p></main>
+<script>
+(()=>{'use strict';
+const KEY='getaway-scoreboard-v3',OLD_KEY='getaway-scoreboard-v2';const defaults=['Player 1','Player 2','Player 3','Player 4','Player 5','Player 6'];let playerCount=4,names=defaults.slice(0,4),hands=[];
+const $=id=>document.getElementById(id),nameFields=$('nameFields'),totals=$('totals'),head=$('tableHead'),rows=$('scoreRows');
+function safeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function setStatus(msg){$('saveStatus').textContent=msg;}
+function validState(d){return !!d&&Number.isInteger(d.playerCount)&&d.playerCount>=2&&d.playerCount<=6&&Array.isArray(d.names)&&d.names.length===d.playerCount&&d.names.every(n=>typeof n==='string'&&n.length<=22)&&Array.isArray(d.hands)&&d.hands.length<=2000&&d.hands.every(h=>Array.isArray(h)&&h.length===d.playerCount&&h.every(v=>v===''||(typeof v==='string'&&v.length<=30&&v.trim()!==''&&Number.isFinite(Number(v)))));}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({version:3,playerCount,names,hands,updatedAt:new Date().toISOString()}));setStatus('All changes saved on this device');}catch(e){setStatus('Could not save — export a backup');}}
+function applyData(d){playerCount=d.playerCount;names=d.names.slice();hands=d.hands.map(h=>h.slice());$('playerCount').value=String(playerCount);}
+function load(){try{let raw=localStorage.getItem(KEY);if(raw){let d=JSON.parse(raw);if(validState(d)){applyData(d);return;}setStatus('V3 save was invalid; checking previous save');}const old=localStorage.getItem(OLD_KEY);if(old){const d=JSON.parse(old);if(d&&Array.isArray(d.names)&&d.names.length===4&&Array.isArray(d.hands)&&d.hands.every(h=>Array.isArray(h)&&h.length===4)){playerCount=4;names=d.names.slice();hands=d.hands.map(h=>h.slice());save();setStatus('Your V2 game was upgraded and saved');return;}}}catch(e){setStatus('Could not read saved game — restore a backup if available');}}
+function totalsArray(){return Array.from({length:playerCount},(_,i)=>hands.reduce((sum,h)=>sum+(Number(h[i])||0),0));}
+function renderNames(){nameFields.innerHTML='';names.forEach((name,i)=>{const wrap=document.createElement('div');wrap.className='name-field';wrap.innerHTML=`<label for="player${i}">Player ${i+1}</label><input id="player${i}" maxlength="22" value="${safeText(name)}" aria-label="Player ${i+1} name">`;wrap.querySelector('input').addEventListener('input',e=>{names[i]=e.target.value;renderTotals();renderHead();save();});nameFields.appendChild(wrap);});}
+function renderHead(){head.innerHTML='<th>Hand</th>'+names.map((n,i)=>`<th>${safeText(n||'Player '+(i+1))}</th>`).join('');}
+function renderTotals(){const sums=totalsArray(),ranked=[...sums].sort((a,b)=>b-a);totals.innerHTML=names.map((n,i)=>{const rank=ranked.indexOf(sums[i])+1;return `<div class="total-card"><div class="total-name">${safeText(n||'Player '+(i+1))}</div><div class="total-value">${sums[i]}</div><div class="rank">${rank===1?'Top score':rank===playerCount?'Lowest score':'Rank '+rank}</div></div>`;}).join('');}
+function renderRows(){rows.innerHTML='';hands.forEach((hand,index)=>{if(index>0&&index%2===0){const d=document.createElement('tr');d.className='pair-break';d.innerHTML=`<td colspan="${playerCount+1}"><span class="pair-label">Next 2 hands</span></td>`;rows.appendChild(d);}const tr=document.createElement('tr');tr.innerHTML=`<td>${index+1}</td>`+hand.map((v,i)=>`<td><input class="score-input ${Number(v)<0?'negative':''}" type="number" inputmode="decimal" step="any" value="${safeText(v)}" aria-label="${safeText(names[i])} score for hand ${index+1}" data-hand="${index}" data-player="${i}"></td>`).join('');rows.appendChild(tr);});rows.querySelectorAll('input').forEach(input=>input.addEventListener('input',e=>{const el=e.target;hands[+el.dataset.hand][+el.dataset.player]=el.value;el.classList.toggle('negative',el.value!==''&&Number(el.value)<0);renderTotals();save();}));$('emptyState').style.display=hands.length?'none':'block';$('handCount').textContent=`${hands.length} ${hands.length===1?'hand':'hands'} played`;}
+function render(){renderHead();renderTotals();renderRows();$('undoHand').disabled=!hands.length;}
+$('playerCount').addEventListener('change',e=>{const next=Number(e.target.value);if(next===playerCount)return;if(next<playerCount&&hands.length&&!confirm(`Switch to ${next} players? Scores belonging to players ${next+1}–${playerCount} will be removed from every hand.`)){e.target.value=String(playerCount);return;}if(next>playerCount){for(let i=playerCount;i<next;i++)names.push(defaults[i]||`Player ${i+1}`);hands.forEach(h=>{while(h.length<next)h.push('');});}else{names=names.slice(0,next);hands=hands.map(h=>h.slice(0,next));}playerCount=next;save();renderNames();render();});
+$('addHand').addEventListener('click',()=>{hands.push(Array(playerCount).fill(''));save();renderRows();const inputs=rows.querySelectorAll('tr:last-child input');if(inputs[0])inputs[0].focus();});
+$('undoHand').addEventListener('click',()=>{if(hands.length){hands.pop();save();render();}});
+$('resetGame').addEventListener('click',()=>{if(confirm('Clear all player names and scores from this browser? Export a backup first if needed.')){playerCount=4;names=defaults.slice(0,4);hands=[];$('playerCount').value='4';save();renderNames();render();}});
+$('exportData').addEventListener('click',()=>{const data={app:'Getaway Scoreboard',version:3,exportedAt:new Date().toISOString(),playerCount,names,hands};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='getaway-scoreboard-v3-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setStatus('Backup file downloaded');});
+$('importData').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!validState(d))throw new Error('Invalid backup');if(confirm('Restore this backup? It will replace the current game.')){applyData(d);save();renderNames();render();setStatus('Backup restored and saved');}}catch(err){alert('Could not restore this file. Please select a valid Getaway Scoreboard V3 backup.');}finally{e.target.value='';}});
+load();$('playerCount').value=String(playerCount);renderNames();render();if(!localStorage.getItem(KEY)&&!localStorage.getItem(OLD_KEY))save();
+})();
+</script></body></html>
